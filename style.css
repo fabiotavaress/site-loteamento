@@ -596,7 +596,8 @@ body.lb-lock{overflow:hidden;}
   .sim-col-inputs{display:block;}
   .sim-col-inputs .sim-field{margin-bottom:22px;}
   .sim-col-inputs .sim-field:last-child{margin-bottom:0;}
-  .sim-col-result{border-left:0;padding-left:0;border-top:1px solid var(--sim-soft);margin-top:24px;padding-top:24px;}
+  .sim-col-result{border-left:0;padding-left:0;border-top:1px solid var(--sim-soft);margin-top:17px;padding-top:0;}
+  .sim-result-row:first-child{padding-top:12px;} /* same rhythm as the other rows */
   .sim-select{padding:13px 40px 13px 14px;font-size:.95rem;}
   .sim-option{padding:14px 8px 13px;font-size:1.75rem;}
   .sim-option small{font-size:.72rem;}
