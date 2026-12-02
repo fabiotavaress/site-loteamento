@@ -743,3 +743,9 @@ html{background:var(--cream);}
   .btn-gold,.btn-outline-gold{padding:14px 16px;letter-spacing:.06em;}
   .cta-contact-phone{font-size:1.12rem;}
 }
+
+/* footer: label and content centred on the same axis (the number sits exactly under its label);
+   the trailing letter-spacing of the uppercase label is balanced so its visual centre is true */
+.footer-grid .footer-col{text-align:center;}
+.footer-label{padding-left:.2em;}
+.footer-phone{margin-left:auto;margin-right:auto;}
