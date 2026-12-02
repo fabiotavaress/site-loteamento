@@ -714,8 +714,3 @@ html{background:var(--cream);}
   .hero{padding-top:calc(12vh + 64px);}
 }
 
-/* phones: no elastic bounce at the page edges (the bounce + the glide back to the cover's resting
-   position looked like two separate movements); the page now returns in one smooth glide */
-@media (max-width:900px){
-  html{overscroll-behavior-y:none;}
-}
