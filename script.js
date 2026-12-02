@@ -391,14 +391,11 @@
 
   function toggle() {
     fab.classList.toggle("is-visible", window.scrollY > 80);
+    // fades away (same animation as the Longevi site) only when the page reaches its very end
+    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    fab.classList.toggle("at-footer", atEnd);
   }
   toggle();
   window.addEventListener("scroll", toggle, { passive: true });
-  // as on the Longevi site: the button fades away as soon as the footer is on screen
-  var footer = document.querySelector(".footer");
-  if (footer && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      fab.classList.toggle("at-footer", entries[0].isIntersecting);
-    }).observe(footer);
-  }
+  window.addEventListener("resize", toggle);
 })();
