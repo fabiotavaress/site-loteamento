@@ -719,3 +719,22 @@ html{background:var(--cream);}
 @media (max-width:900px){
   html{overscroll-behavior-y:none;}
 }
+
+/* phones, including iPhone "Display Zoom" (about 320px wide): nothing may overflow */
+@media (max-width:760px){
+  /* titles wrap naturally and evenly instead of following the desktop line breaks */
+  .intro-title br,.cta-title br{display:none;}
+  .intro-title,.cta-title{text-wrap:balance;}
+  /* buttons: text may wrap inside the pill, icons never get squeezed */
+  .btn-gold,.btn-outline-gold,.sim-cta{white-space:normal;text-align:center;}
+  .btn-gold svg,.btn-outline-gold svg,.sim-cta svg{flex:none;}
+  /* contacts: the short gold divider no longer limits the width of the second phone number */
+  .cta-contact + .cta-contact{width:auto;border-top:0;position:relative;}
+  .cta-contact + .cta-contact::before{content:"";position:absolute;top:0;left:50%;width:120px;margin-left:-60px;border-top:1px solid rgba(201,162,75,0.3);}
+}
+@media (max-width:380px){
+  .intro-title,.cta-title{letter-spacing:.04em;}
+  .btn-gold,.btn-outline-gold{padding:14px 16px;letter-spacing:.06em;}
+  .sim-cta{padding:12px 16px;letter-spacing:.05em;}
+  .cta-contact-phone{font-size:1.12rem;}
+}
