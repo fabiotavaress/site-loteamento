@@ -21,6 +21,21 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192-v3.png">
 <meta name="theme-color" id="themeColor" content="#251e20" media="(max-width: 900px)">
 <script>document.documentElement.classList.add("js","at-top");</script>
+<script>
+/* Safari (iPhone) guarda por endereço que o site "não tinha ícone" (o site começou com um ícone vazio)
+   e não busca de novo no endereço principal. Depois que a página carrega, os ícones são
+   redeclarados com um endereço novo: o Safari entende que o ícone mudou e baixa a árvore. */
+window.addEventListener("load", function () {
+  setTimeout(function () {
+    var links = document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]');
+    for (var i = 0; i < links.length; i++) {
+      var old = links[i], fresh = old.cloneNode(false);
+      fresh.setAttribute("href", old.getAttribute("href").split("?")[0] + "?r=1");
+      old.parentNode.replaceChild(fresh, old);
+    }
+  }, 300);
+});
+</script>
 <link rel="preload" as="image" href="assets/hero-cover.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
