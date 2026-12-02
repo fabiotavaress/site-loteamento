@@ -696,10 +696,6 @@ html{background:var(--cream);}
    element; the transparent header is made "tap-through" so Safari skips it. Hidden after scrolling. */
 .status-tint{display:none;}
 @media (max-width:900px){
-  html.at-top.above-bleed .status-tint{
-    display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:70;
-    background-color:#251e20;
-  }
   html.at-top .nav,html.at-top .nav-inner{pointer-events:none;}
   html.at-top .nav-brand,html.at-top .nav-links{pointer-events:auto;}
 }
@@ -712,4 +708,10 @@ html{background:var(--cream);}
 }
 @media (max-width:700px){
   .hero{padding-top:calc(12vh + 64px);}
+}
+
+/* phones: no elastic bounce at the page edges (the bounce + the glide back to the cover's resting
+   position looked like two separate movements); the page now returns in one smooth glide */
+@media (max-width:900px){
+  html{overscroll-behavior-y:none;}
 }

@@ -342,7 +342,7 @@
       clearTimeout(snapT);
       snapT = setTimeout(function () {
         if (!touching && window.scrollY < BLEED) window.scrollTo({ top: BLEED, left: 0, behavior: "smooth" });
-      }, 120);
+      }, 60);
     };
     window.addEventListener("touchstart", function () { touching = true; clearTimeout(snapT); }, { passive: true });
     window.addEventListener("touchend", function () { touching = false; snapBack(); }, { passive: true });
