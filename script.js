@@ -390,7 +390,8 @@
   if (!fab) return;
 
   function toggle() {
-    fab.classList.toggle("is-visible", window.scrollY > 80);
+    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+    fab.classList.toggle("is-visible", window.scrollY > 80 && !atBottom);
   }
   toggle();
   window.addEventListener("scroll", toggle, { passive: true });
