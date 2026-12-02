@@ -726,7 +726,9 @@ html{background:var(--cream);}
   .intro-title br,.cta-title br{display:none;}
   .intro-title,.cta-title{text-wrap:balance;}
   /* buttons: text may wrap inside the pill, icons never get squeezed */
-  .btn-gold,.btn-outline-gold,.sim-cta{white-space:normal;text-align:center;}
+  .btn-gold,.btn-outline-gold{white-space:normal;text-align:center;}
+  /* "Solicitar proposta pelo WhatsApp" always on one line: the text scales with the screen width */
+  .sim-cta{white-space:nowrap;gap:8px;padding:12px 14px;font-size:clamp(.6rem,3.15vw,.72rem);letter-spacing:.06em;}
   .btn-gold svg,.btn-outline-gold svg,.sim-cta svg{flex:none;}
   /* contacts: the short gold divider no longer limits the width of the second phone number */
   .cta-contact + .cta-contact{width:auto;border-top:0;position:relative;}
@@ -735,6 +737,7 @@ html{background:var(--cream);}
 @media (max-width:380px){
   .intro-title,.cta-title{letter-spacing:.04em;}
   .btn-gold,.btn-outline-gold{padding:14px 16px;letter-spacing:.06em;}
-  .sim-cta{padding:12px 16px;letter-spacing:.05em;}
+  .sim-cta{padding:12px 12px;letter-spacing:.03em;}
+  .sim-body{padding-left:16px;padding-right:16px;}
   .cta-contact-phone{font-size:1.12rem;}
 }
