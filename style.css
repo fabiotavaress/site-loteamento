@@ -35,7 +35,7 @@ h1,h2,h3{margin:0;font-weight:inherit;}
 .nav-brand img{height:58px;width:auto;}
 .nav-links{display:flex;align-items:center;gap:26px;}
 .nav-links a{
-  position:relative;padding:8px 0;color:#fff;font-size:.94rem;font-weight:600;letter-spacing:.01em;white-space:nowrap;
+  position:relative;padding:8px 0;color:#fff;font-size:.875rem;font-weight:500;letter-spacing:.01em;white-space:nowrap;
   opacity:0;transition:opacity .3s ease,color .2s ease,background .2s ease,transform .25s ease,box-shadow .25s ease;
 }
 .nav-links a:not(.nav-cta)::after{
@@ -45,11 +45,11 @@ h1,h2,h3{margin:0;font-weight:inherit;}
 .nav-links a:not(.nav-cta):hover::after{transform:scaleX(1);}
 .nav-links a:hover{color:var(--gold);}
 .nav-links .nav-cta{
-  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 22px;
-  background:var(--gold);color:var(--green-900);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:9px 20px;
+  background:var(--gold);color:var(--green-900);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
   border-radius:999px;box-shadow:0 10px 22px -8px rgba(168,132,58,0.55);
 }
-.nav-links .nav-cta svg{width:18px;height:18px;flex:none;}
+.nav-links .nav-cta svg{width:16px;height:16px;flex:none;}
 .nav-links .nav-cta:hover{background:var(--gold-hover);color:var(--green-900);transform:translateY(-2px);box-shadow:0 16px 28px -10px rgba(168,132,58,0.6);}
 .nav-burger{
   display:none;position:relative;z-index:2;flex:none;width:46px;height:46px;padding:0;
@@ -551,8 +551,8 @@ body.lb-lock{overflow:hidden;}
   .nav-inner{gap:18px;}
   .nav-brand img{height:48px;}
   .nav-links{gap:18px;}
-  .nav-links a{font-size:.84rem;}
-  .nav-links .nav-cta{padding:10px 16px;font-size:.74rem;}
+  .nav-links a{font-size:.8rem;}
+  .nav-links .nav-cta{padding:9px 16px;font-size:.68rem;}
 }
 @media (max-width:900px){
   /* menu: dropdown panel under the bar (same as the Longevi site) */
