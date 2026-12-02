@@ -390,9 +390,15 @@
   if (!fab) return;
 
   function toggle() {
-    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
-    fab.classList.toggle("is-visible", window.scrollY > 80 && !atBottom);
+    fab.classList.toggle("is-visible", window.scrollY > 80);
   }
   toggle();
   window.addEventListener("scroll", toggle, { passive: true });
+  // as on the Longevi site: the button fades away as soon as the footer is on screen
+  var footer = document.querySelector(".footer");
+  if (footer && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      fab.classList.toggle("at-footer", entries[0].isIntersecting);
+    }).observe(footer);
+  }
 })();
