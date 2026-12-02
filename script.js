@@ -334,6 +334,42 @@
       root.style.backgroundColor = color;
     }
   }
+  // if the page is pulled above the resting position (photo behind the clock), glide back to it
+  // as soon as the finger is lifted and the scroll settles
+  if (BLEED) {
+    var touching = false, snapT = null, anim = null, animAt = 0;
+    // our own frame-by-frame glide (Safari sometimes ignores behavior:"smooth" right after a fling)
+    var glideTo = function (target) {
+      if (anim) cancelAnimationFrame(anim);
+      var start = window.scrollY, dist = target - start, t0 = null, dur = 380;
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      var step = function (t) {
+        if (touching) { anim = null; root.style.scrollBehavior = prev; return; }
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / dur);
+        var e = 1 - Math.pow(1 - k, 3); // ease-out
+        window.scrollTo(0, start + dist * e);
+        if (k < 1) { anim = requestAnimationFrame(step); } else { anim = null; root.style.scrollBehavior = prev; updateNav(); }
+      };
+      animAt = Date.now();
+      anim = requestAnimationFrame(step);
+    };
+    var snapBack = function () {
+      clearTimeout(snapT);
+      snapT = setTimeout(function () {
+        if (anim && Date.now() - animAt > 1000) { cancelAnimationFrame(anim); anim = null; } // never stay stuck
+        if (!touching && !anim && window.scrollY < BLEED) glideTo(BLEED);
+      }, 70);
+    };
+    window.addEventListener("touchstart", function () {
+      touching = true; clearTimeout(snapT);
+      if (anim) { cancelAnimationFrame(anim); anim = null; }
+    }, { passive: true });
+    window.addEventListener("touchend", function () { touching = false; snapBack(); }, { passive: true });
+    window.addEventListener("touchcancel", function () { touching = false; snapBack(); }, { passive: true });
+    window.addEventListener("scroll", function () { if (window.scrollY < BLEED) snapBack(); }, { passive: true });
+  }
   if (BLEED && window.scrollY < BLEED && !location.hash) {
     var prevSB = root.style.scrollBehavior;
     root.style.scrollBehavior = "auto";

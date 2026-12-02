@@ -714,11 +714,8 @@ html{background:var(--cream);}
   .hero{padding-top:calc(12vh + 64px);}
 }
 
-/* phones: native snap point at the cover's resting position (page scrolled 64px, photo behind the
-   clock). Safari itself settles there in the same finger movement when stopping near the top.
-   Marker sits at 64px + the 80px scroll-padding so the snap lands exactly on 64. */
-.snap-rest{display:none;}
+/* phones: no elastic bounce at the page edges (the bounce + the glide back to the cover's resting
+   position looked like two separate movements); the page now returns in one smooth glide */
 @media (max-width:900px){
-  html{scroll-snap-type:y proximity;}
-  .snap-rest{display:block;position:absolute;top:144px;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;}
+  html{overscroll-behavior-y:none;}
 }
