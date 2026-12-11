@@ -13,8 +13,7 @@ Loteamento de chácaras em **Pingo-d'Água, Minas Gerais**, às margens da **Lag
 
 ## Contato
 
-- WhatsApp principal: Maycon — (31) 9 9076-2890
-- WhatsApp alternativo: Wellington — (31) 9 8514-8858
+- WhatsApp: Lobato Propriedades — (31) 9 9760-5083
 
 ## Objetivo
 
