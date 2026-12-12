@@ -13,7 +13,7 @@ Loteamento de chácaras em **Pingo-d'Água, Minas Gerais**, às margens da **Lag
 
 ## Contato
 
-- WhatsApp: Lobato Propriedades — (31) 9 9760-5083
+- WhatsApp: (31) 9 9901-8998 (proprietário)
 
 ## Objetivo
 

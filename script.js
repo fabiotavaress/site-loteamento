@@ -6,7 +6,7 @@
   if (!svg) return;
 
   var VENDIDAS = ["09", "10", "11", "12", "13"];
-  var WHATSAPP_NUMBER = "5531997605083";
+  var WHATSAPP_NUMBER = "5531999018998";
 
   var panel = document.getElementById("lotPanel");
   var panelClose = document.getElementById("lotPanelClose");
@@ -161,7 +161,7 @@
   if (!panel) return;
 
   var PRICE = 380000;
-  var WHATSAPP_NUMBER = "5531997605083";
+  var WHATSAPP_NUMBER = "5531999018998";
 
   var entradaButtons = Array.prototype.slice.call(document.querySelectorAll("#simEntrada .sim-option"));
   var selectPrazo = document.getElementById("simPrazo");
