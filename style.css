@@ -738,6 +738,10 @@ html{background:var(--cream);}
   /* titles wrap naturally and evenly instead of following the desktop line breaks */
   .intro-title br,.cta-title br{display:none;}
   .intro-title,.cta-title{text-wrap:balance;}
+  /* section titles and their gold line centred; the padding balances the trailing letter-spacing
+     of each uppercase line, so the visual centre is true */
+  .intro-title{text-align:center;padding-left:.07em;}
+  .intro-text::before{left:50%;margin-left:-24px;}
   /* buttons: text may wrap inside the pill, icons never get squeezed */
   .btn-gold,.btn-outline-gold{white-space:normal;text-align:center;}
   /* "Solicitar proposta pelo WhatsApp" always on one line: the text scales with the screen width */
@@ -751,6 +755,7 @@ html{background:var(--cream);}
 }
 @media (max-width:380px){
   .intro-title,.cta-title{letter-spacing:.04em;}
+  .intro-title{padding-left:.04em;}
   .btn-gold,.btn-outline-gold{padding:14px 16px;letter-spacing:.06em;}
   .cta-contact-phone{font-size:1.12rem;}
 }
