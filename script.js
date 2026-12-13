@@ -272,6 +272,13 @@
   // the page is scrolled and nothing pinned covers the top edge)
   var BLEED = window.matchMedia("(max-width: 900px)").matches ? 64 : 0;
   var root = document.documentElement;
+  // links to sections stop exactly under the light bar (its height changes with the screen width),
+  // so no strip of the section above is left showing
+  var navInner = nav.querySelector(".nav-inner");
+  var setNavH = function () { root.style.setProperty("--nav-inner-h", navInner.offsetHeight + "px"); };
+  setNavH();
+  window.addEventListener("resize", setNavH);
+  window.addEventListener("load", setNavH);
   var updateNav = function () {
     var y = window.scrollY;
     var scrolled = y > BLEED + 40;
