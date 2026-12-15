@@ -286,7 +286,7 @@
     root.classList.toggle("at-top", !scrolled);
     // only when pulled above the bleed is there no photo behind the clock: use the sky colour instead
     root.classList.toggle("above-bleed", BLEED > 0 && y < BLEED - 1);
-    if (themeMeta) themeMeta.setAttribute("content", scrolled ? "#f8f6ef" : "#251e20");
+    if (themeMeta) themeMeta.setAttribute("content", scrolled ? "#132018" : "#251e20");
     updateEdge(scrolled);
   };
   // phones: iOS 26 Safari tints the frosted strip at the bottom of the screen with the body colour,
