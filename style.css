@@ -654,7 +654,7 @@ body.lb-lock{overflow:hidden;}
   .map-embed{margin-top:52px;height:320px;border-radius:18px;}
   .map-embed iframe{top:0;height:100%;}
   .cta{
-    padding:64px 0 32px; /* first line starts at the same distance from the top as the other sections' titles */
+    padding:52px 0 32px;
     background-image:
       linear-gradient(0deg,rgba(236,234,222,0.3) 264px,rgba(236,234,222,0) 344px),
       url("assets/contato-fundo-celular.jpg");
