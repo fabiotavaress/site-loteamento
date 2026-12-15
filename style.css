@@ -523,25 +523,27 @@ body.lb-lock{overflow:hidden;}
 .cta-contact:hover .cta-contact-phone,.cta-contact:focus-visible .cta-contact-phone{color:#fff;}
 
 /* ---------- footer ---------- */
-/* footer: the "Lagoa e entorno" photo, faded like the map section (cream colour stays as the base, used by script.js) */
-.footer{
-  background:
-    linear-gradient(180deg,rgba(239,233,217,.9) 0%,rgba(239,233,217,.78) 50%,rgba(239,233,217,.9) 100%),
-    url("assets/galeria-lagoa.jpg?v=2") center 55%/cover no-repeat var(--cream-alt);
-  color:var(--muted);padding:44px 0 28px;font-size:.9rem;
+/* footer: the "Lagoa e entorno" photo under a deep green veil, separated from the section above by a
+   gold hairline; light logo and text (green stays the base colour, used by script.js on phones) */
+.footer{position:relative;isolation:isolate;overflow:hidden;background:var(--green-900);color:rgba(255,255,255,0.78);padding:44px 0 28px;font-size:.9rem;border-top:1px solid rgba(201,162,75,0.35);}
+.footer::before,.footer::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;}
+.footer::before{
+  background:url("assets/galeria-lagoa.jpg?v=2") center 60%/cover no-repeat;
+  filter:blur(2px) saturate(.8);transform:scale(1.03);
 }
+.footer::after{background:linear-gradient(180deg,rgba(19,32,24,0.74) 0%,rgba(19,32,24,0.86) 100%);}
 .footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;align-items:center;}
 .footer-brand{justify-self:center;}
 .footer-brand img{height:72px;width:auto;}
-.footer-grid .footer-col{display:grid;justify-content:center;align-content:start;align-self:stretch;padding:4px 24px;border-left:1px solid rgba(19,32,24,0.1);}
-.footer-label{font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-text);margin:0 0 12px;}
+.footer-grid .footer-col{display:grid;justify-content:center;align-content:start;align-self:stretch;padding:4px 24px;border-left:1px solid rgba(201,162,75,0.25);}
+.footer-label{font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 12px;}
 .footer-col p{margin:0;}
-.footer-col p:not(.footer-label){color:var(--muted);line-height:1.7;}
-.footer-phone{display:block;width:max-content;font-variant-numeric:tabular-nums;font-size:1.1rem;font-weight:300;color:var(--muted);letter-spacing:.04em;white-space:nowrap;}
+.footer-col p:not(.footer-label){color:rgba(255,255,255,0.82);line-height:1.7;}
+.footer-phone{display:block;width:max-content;font-variant-numeric:tabular-nums;font-size:1.1rem;font-weight:300;color:rgba(255,255,255,0.88);letter-spacing:.04em;white-space:nowrap;}
 .footer-phone + .footer-phone{margin-top:6px;}
-.footer-phone:hover{color:var(--gold-deep);}
+.footer-phone:hover{color:var(--gold-soft);}
 .footer-phone{transition:color .2s ease;}
-.footer-bottom{margin-top:40px;margin-bottom:-28px;background:var(--green-900);padding:26px 0 28px;text-align:center;}
+.footer-bottom{margin-top:40px;margin-bottom:-28px;background:var(--green-900);border-top:1px solid rgba(201,162,75,0.2);padding:26px 0 28px;text-align:center;}
 .footer-bottom p{margin:0;font-size:.95rem;color:rgba(255,255,255,0.88);}
 .footer-bottom .footer-credit{margin-top:8px;font-size:.86rem;color:rgba(255,255,255,0.62);}
 .footer-credit a{color:var(--gold-soft);font-weight:700;}
@@ -670,7 +672,7 @@ body.lb-lock{overflow:hidden;}
   .footer-grid{grid-template-columns:1fr;justify-items:center;text-align:center;gap:26px;}
   .footer-brand{justify-self:center;}
   .footer-brand img{height:64px;}
-  .footer-grid .footer-col{justify-content:stretch;padding:20px 0 0;border-left:0;border-top:1px solid rgba(19,32,24,0.1);width:100%;max-width:260px;}
+  .footer-grid .footer-col{justify-content:stretch;padding:20px 0 0;border-left:0;border-top:1px solid rgba(201,162,75,0.25);width:100%;max-width:260px;}
   .footer-phone{margin:0 auto;}
 }
 
