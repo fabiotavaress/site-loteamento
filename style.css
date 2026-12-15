@@ -699,7 +699,7 @@ body.lb-lock{overflow:hidden;}
 }
 .footer-bottom{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));}
 @media (max-width:760px){
-  .footer-bottom{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));}
+  .footer-bottom{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));}
   /* iPhone: Safari already leaves some empty page above its address bar, so the green bar needs almost no
      padding of its own (the air under the credit ends up equal to the air above the first line) */
   @supports (-webkit-touch-callout:none){
