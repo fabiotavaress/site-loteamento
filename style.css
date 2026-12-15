@@ -478,12 +478,21 @@ body.lb-lock{overflow:hidden;}
 .map-embed iframe{position:absolute;left:0;top:-140px;display:block;width:100%;height:calc(100% + 140px);border:0;}
 
 /* ---------- call to action ---------- */
-.cta{position:relative;overflow:hidden;background:#e5e7df;color:#17271b;padding:64px 0;text-align:center;}
+/* the contact section and the strip under it show one single landscape: the same photo at the same scale,
+   lined up on the edge they share. --faixa is the height of the strip, the part of the photo that falls in it
+   (the photo fades into the plain colour at the top, so a taller section never shows its edge) */
+.cta,.footer{--faixa:160px;--foto-w:max(100vw,2140px);--foto-h:calc(var(--foto-w) * .375);--foto-x:85%;}
+.cta{
+  position:relative;overflow:hidden;color:#17271b;padding:64px 0;text-align:center;
+  background:url("assets/contato-fundo.jpg") left var(--foto-x) bottom calc(-1 * var(--faixa))/var(--foto-w) auto no-repeat #dbded3;
+}
+/* small tablets: the address takes more lines, so the strip is taller */
+@media (min-width:761px) and (max-width:815px){.cta,.footer{--faixa:208px;}}
 .cta-title-wrap{position:relative;}
 .cta-watermark{
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   font-family:var(--font-head);font-weight:600;font-size:clamp(6rem,19vw,17rem);letter-spacing:.06em;
-  text-transform:uppercase;white-space:nowrap;line-height:1;color:rgba(23,39,27,0.018);
+  text-transform:uppercase;white-space:nowrap;line-height:1;color:rgba(23,39,27,0.05);
   pointer-events:none;user-select:none;
 }
 .cta-inner{position:relative;}
@@ -523,19 +532,18 @@ body.lb-lock{overflow:hidden;}
 .cta-contact:hover .cta-contact-phone,.cta-contact:focus-visible .cta-contact-phone{color:#735720;}
 
 /* ---------- footer ---------- */
-/* footer: the sunset photo of the cover (already loaded there) under a warm cream veil, a little stronger
-   behind the logo; dark logo and text (cream stays the base colour, used by script.js on phones) */
+/* footer: the hill and the sunset of the contact photo (see .cta), under a light veil where the text is */
 .footer{
   background:
-    linear-gradient(90deg,rgba(252,247,234,0.86) 0%,rgba(252,247,234,0.7) 50%,rgba(252,247,234,0.68) 100%),
-    url("assets/hero-cover.jpg") center 62%/cover no-repeat var(--cream-alt);
+    linear-gradient(180deg,rgba(236,234,222,0) 0,rgba(236,234,222,0.3) 60px),
+    url("assets/contato-fundo.jpg") left var(--foto-x) top calc(var(--faixa) - var(--foto-h))/var(--foto-w) auto no-repeat #cfcdbc;
   color:var(--ink);padding:44px 0 28px;font-size:.9rem;
 }
 .footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;align-items:center;}
 .footer-brand{justify-self:center;}
 .footer-brand img{height:72px;width:auto;}
 .footer-grid .footer-col{display:grid;justify-content:center;align-content:start;align-self:stretch;padding:4px 24px;border-left:1px solid rgba(19,32,24,0.18);}
-.footer-label{font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#735720;margin:0 0 12px;}
+.footer-label{font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#17271b;margin:0 0 12px;}
 .footer-col p{margin:0;}
 .footer-col p:not(.footer-label){color:var(--ink);line-height:1.7;}
 .footer-phone{display:block;width:max-content;font-variant-numeric:tabular-nums;font-size:1.1rem;font-weight:400;color:var(--ink);letter-spacing:.04em;white-space:nowrap;}
@@ -656,8 +664,9 @@ body.lb-lock{overflow:hidden;}
   .sim-result-highlight{padding:20px 16px 18px;}
   .map-embed{margin-top:52px;height:320px;border-radius:18px;}
   .map-embed iframe{top:0;height:100%;}
-  .cta{padding:52px 0 56px;}
-  .cta-watermark{font-size:18vw;letter-spacing:.04em;}
+  .cta,.footer{--faixa:354px;--foto-w:max(100vw,560px);--foto-h:calc(var(--foto-w) * 1.8519);--foto-x:40%;}
+  .cta{padding:52px 0 56px;background-image:url("assets/contato-fundo-celular.jpg");}
+  .cta-watermark{font-size:18vw;letter-spacing:.04em;color:rgba(23,39,27,0.035);}
   .cta-eyebrow{font-size:.64rem;letter-spacing:.22em;margin-bottom:14px;}
   .cta-actions{display:flex;width:100%;max-width:340px;min-width:0;margin:0 auto;}
   .cta-contacts{flex-direction:column;align-items:center;gap:22px;margin-top:28px;}
@@ -665,10 +674,10 @@ body.lb-lock{overflow:hidden;}
   .cta-contact + .cta-contact{border-left:0;padding-top:22px;border-top:1px solid rgba(201,162,75,0.3);width:120px;}
   .btn-gold,.btn-outline-gold{padding:16px 22px;font-size:.7rem;letter-spacing:.1em;white-space:nowrap;}
   .footer{
-    padding-bottom:0;background-position:center;
+    padding-bottom:0;
     background-image:
-      linear-gradient(180deg,rgba(252,247,234,0.86) 0%,rgba(252,247,234,0.7) 60%,rgba(252,247,234,0.74) 100%),
-      url("assets/hero-cover.jpg");
+      linear-gradient(180deg,rgba(236,234,222,0) 0,rgba(236,234,222,0.3) 80px),
+      url("assets/contato-fundo-celular.jpg");
   }
   .footer-bottom{margin-bottom:0;padding:18px 0 20px;}
   .footer-bottom p{font-size:.875rem;}
