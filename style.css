@@ -736,7 +736,7 @@ html{background:var(--cream);}
 /* phones: extra photo on top of the cover (the page rests scrolled by this amount, see script.js),
    so the logo and texts stay exactly where they were */
 @media (max-width:900px){
-  .hero{padding-top:calc(9vh + 64px);}
+  .hero{padding-top:calc(9vh + 64px);will-change:transform;} /* ready to slide back when pulled (script.js) */
   #topo{scroll-margin-top:calc(-1 * var(--scroll-pad) - 64px);} /* "voltar ao topo" stops at the resting position (scroll-padding + 64px) */
 }
 @media (max-width:700px){

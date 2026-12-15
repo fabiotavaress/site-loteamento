@@ -286,7 +286,8 @@
     root.classList.toggle("at-top", !scrolled);
     // only when pulled above the bleed is there no photo behind the clock: use the sky colour instead
     root.classList.toggle("above-bleed", BLEED > 0 && y < BLEED - 1);
-    if (themeMeta) themeMeta.setAttribute("content", scrolled ? "#132018" : "#251e20");
+    var theme = scrolled ? "#132018" : "#251e20";
+    if (themeMeta && themeMeta.getAttribute("content") !== theme) themeMeta.setAttribute("content", theme);
     updateEdge(scrolled);
   };
   // phones: iOS 26 Safari tints the frosted strip at the bottom of the screen with the body colour,
@@ -308,35 +309,33 @@
   // if the page is pulled above the resting position (photo behind the clock), glide back to it
   // as soon as the finger is lifted and the scroll settles
   if (BLEED) {
-    var touching = false, snapT = null, anim = null, animAt = 0;
-    // our own frame-by-frame glide (Safari sometimes ignores behavior:"smooth" right after a fling)
+    var touching = false, snapT = null, hero = document.getElementById("topo"), glide = null;
+    // the page goes to its place at once and the cover is drawn shifted by the same distance, then slides back
+    // with an animation run by the phone's own compositor: always at the full frame rate. (Moving the page with
+    // requestAnimationFrame ran at half the frames on iPhones in Low Power Mode, and the glide looked choppy)
     var glideTo = function (target) {
-      if (anim) cancelAnimationFrame(anim);
-      var start = window.scrollY, dist = target - start, t0 = null, dur = 380;
+      var dist = target - window.scrollY;
+      if (hero.animate) {
+        var m = getComputedStyle(hero).transform; // still sliding from a previous pull: continue from there
+        if (m && m !== "none") dist += new DOMMatrix(m).m42;
+        if (glide) glide.cancel();
+        glide = hero.animate(
+          [{ transform: "translate3d(0," + dist + "px,0)" }, { transform: "translate3d(0,0,0)" }],
+          { duration: 460, easing: "cubic-bezier(0.22,0.7,0.25,1)" }
+        );
+      }
       var prev = root.style.scrollBehavior;
       root.style.scrollBehavior = "auto";
-      var step = function (t) {
-        if (touching) { anim = null; root.style.scrollBehavior = prev; return; }
-        if (t0 === null) t0 = t;
-        var k = Math.min(1, (t - t0) / dur);
-        var e = 1 - Math.pow(1 - k, 3); // ease-out
-        window.scrollTo(0, start + dist * e);
-        if (k < 1) { anim = requestAnimationFrame(step); } else { anim = null; root.style.scrollBehavior = prev; updateNav(); }
-      };
-      animAt = Date.now();
-      anim = requestAnimationFrame(step);
+      window.scrollTo(0, target);
+      root.style.scrollBehavior = prev;
     };
     var snapBack = function () {
       clearTimeout(snapT);
       snapT = setTimeout(function () {
-        if (anim && Date.now() - animAt > 1000) { cancelAnimationFrame(anim); anim = null; } // never stay stuck
-        if (!touching && !anim && window.scrollY < BLEED) glideTo(BLEED);
+        if (!touching && window.scrollY < BLEED) glideTo(BLEED);
       }, 70);
     };
-    window.addEventListener("touchstart", function () {
-      touching = true; clearTimeout(snapT);
-      if (anim) { cancelAnimationFrame(anim); anim = null; }
-    }, { passive: true });
+    window.addEventListener("touchstart", function () { touching = true; clearTimeout(snapT); }, { passive: true });
     window.addEventListener("touchend", function () { touching = false; snapBack(); }, { passive: true });
     window.addEventListener("touchcancel", function () { touching = false; snapBack(); }, { passive: true });
     window.addEventListener("scroll", function () { if (window.scrollY < BLEED) snapBack(); }, { passive: true });
