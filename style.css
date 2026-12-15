@@ -523,7 +523,13 @@ body.lb-lock{overflow:hidden;}
 .cta-contact:hover .cta-contact-phone,.cta-contact:focus-visible .cta-contact-phone{color:#fff;}
 
 /* ---------- footer ---------- */
-.footer{background:var(--cream-alt);color:var(--muted);padding:44px 0 28px;font-size:.9rem;}
+/* footer: the "Lagoa e entorno" photo, faded like the map section (cream colour stays as the base, used by script.js) */
+.footer{
+  background:
+    linear-gradient(180deg,rgba(239,233,217,.9) 0%,rgba(239,233,217,.78) 50%,rgba(239,233,217,.9) 100%),
+    url("assets/galeria-lagoa.jpg?v=2") center 55%/cover no-repeat var(--cream-alt);
+  color:var(--muted);padding:44px 0 28px;font-size:.9rem;
+}
 .footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;align-items:center;}
 .footer-brand{justify-self:center;}
 .footer-brand img{height:72px;width:auto;}
