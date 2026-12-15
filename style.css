@@ -478,16 +478,15 @@ body.lb-lock{overflow:hidden;}
 .map-embed iframe{position:absolute;left:0;top:-140px;display:block;width:100%;height:calc(100% + 140px);border:0;}
 
 /* ---------- call to action ---------- */
-/* the contact section and the strip under it show one single landscape: the same photo at the same scale,
-   lined up on the edge they share. --faixa is the height of the strip, the part of the photo that falls in it
-   (the photo fades into the plain colour at the top, so a taller section never shows its edge) */
-.cta,.footer{--faixa:160px;--foto-w:max(100vw,2140px);--foto-h:calc(var(--foto-w) * .375);--foto-x:85%;}
+/* the whole section sits on one landscape anchored at its bottom: sky behind the invitation, hill and sunset
+   behind the last row, where a light veil keeps the text clear. The photo fades into the plain colour at the
+   top, so a taller section never shows its edge */
 .cta{
-  position:relative;overflow:hidden;color:#17271b;padding:64px 0;text-align:center;
-  background:url("assets/contato-fundo.jpg") left var(--foto-x) bottom calc(-1 * var(--faixa))/var(--foto-w) auto no-repeat #dbded3;
+  position:relative;overflow:hidden;color:#17271b;padding:64px 0 40px;text-align:center;
+  background:
+    linear-gradient(0deg,rgba(236,234,222,0.3) 98px,rgba(236,234,222,0) 158px),
+    url("assets/contato-fundo.jpg") 85% calc(100% + 2px)/max(100vw,2140px) auto no-repeat #dbded3;
 }
-/* small tablets: the address takes more lines, so the strip is taller */
-@media (min-width:761px) and (max-width:815px){.cta,.footer{--faixa:208px;}}
 .cta-title-wrap{position:relative;}
 .cta-watermark{
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
@@ -521,36 +520,25 @@ body.lb-lock{overflow:hidden;}
   transition:background .2s ease,color .2s ease;
 }
 .btn-outline-gold:hover{background:rgba(201,162,75,0.2);color:#17271b;}
-.cta-contacts{display:flex;justify-content:center;align-items:stretch;margin-top:32px;}
-.cta-contact{
-  display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 40px;
-  transition:color .2s ease;
+/* last row: logo, sales phone and address side by side (stacked on phones). Label and content centred on the
+   same axis; the trailing letter-spacing of the uppercase label is balanced so its visual centre is true */
+.cta-info{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;margin-top:76px;font-size:.9rem;color:var(--ink);}
+.cta-info-brand{justify-self:center;}
+.cta-info-brand img{height:72px;width:auto;}
+.cta-info-col{display:grid;justify-content:center;align-content:start;align-self:stretch;padding:4px 24px;border-left:1px solid rgba(19,32,24,0.18);}
+.cta-info-col p{margin:0;line-height:1.7;}
+.cta-info-col .cta-info-label{padding-left:.2em;font-size:.66rem;font-weight:600;letter-spacing:.2em;line-height:inherit;text-transform:uppercase;color:#17271b;}
+.cta-info-phone{display:block;width:max-content;margin:0 auto;font-variant-numeric:tabular-nums;font-size:1.1rem;font-weight:400;letter-spacing:.04em;white-space:nowrap;transition:color .2s ease;}
+.cta-info-phone:hover{color:#735720;}
+/* tall screens: the spare height goes inside the section, so it fills the last screen and nothing of the
+   section above is left showing under the header (757px = this section + the green bar) */
+@media (min-width:761px){
+  .cta{--folga:clamp(0px,100vh - var(--scroll-pad) - 757px,170px);padding-top:calc(64px + var(--folga) * .6);}
+  .cta-info{margin-top:calc(76px + var(--folga) * .4);}
 }
-.cta-contact + .cta-contact{border-left:1px solid rgba(201,162,75,0.35);}
-.cta-contact-name{font-size:.66rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#17271b;}
-.cta-contact-phone{font-variant-numeric:tabular-nums;font-size:1.25rem;font-weight:300;letter-spacing:.05em;color:#17271b;white-space:nowrap;transition:color .2s ease;}
-.cta-contact:hover .cta-contact-phone,.cta-contact:focus-visible .cta-contact-phone{color:#735720;}
 
 /* ---------- footer ---------- */
-/* footer: the hill and the sunset of the contact photo (see .cta), under a light veil where the text is */
-.footer{
-  background:
-    linear-gradient(180deg,rgba(236,234,222,0) 0,rgba(236,234,222,0.3) 60px),
-    url("assets/contato-fundo.jpg") left var(--foto-x) top calc(var(--faixa) - var(--foto-h))/var(--foto-w) auto no-repeat #cfcdbc;
-  color:var(--ink);padding:44px 0 28px;font-size:.9rem;
-}
-.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;align-items:center;}
-.footer-brand{justify-self:center;}
-.footer-brand img{height:72px;width:auto;}
-.footer-grid .footer-col{display:grid;justify-content:center;align-content:start;align-self:stretch;padding:4px 24px;border-left:1px solid rgba(19,32,24,0.18);}
-.footer-label{font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#17271b;margin:0 0 12px;}
-.footer-col p{margin:0;}
-.footer-col p:not(.footer-label){color:var(--ink);line-height:1.7;}
-.footer-phone{display:block;width:max-content;font-variant-numeric:tabular-nums;font-size:1.1rem;font-weight:400;color:var(--ink);letter-spacing:.04em;white-space:nowrap;}
-.footer-phone + .footer-phone{margin-top:6px;}
-.footer-phone:hover{color:#735720;}
-.footer-phone{transition:color .2s ease;}
-.footer-bottom{margin-top:40px;margin-bottom:-28px;background:var(--green-900);padding:26px 0 28px;text-align:center;}
+.footer-bottom{background:var(--green-900);padding:26px 0 28px;text-align:center;}
 .footer-bottom p{margin:0;font-size:.95rem;color:rgba(255,255,255,0.88);}
 .footer-bottom .footer-credit{margin-top:8px;font-size:.86rem;color:rgba(255,255,255,0.62);}
 .footer-credit a{color:var(--gold-soft);font-weight:700;}
@@ -664,29 +652,23 @@ body.lb-lock{overflow:hidden;}
   .sim-result-highlight{padding:20px 16px 18px;}
   .map-embed{margin-top:52px;height:320px;border-radius:18px;}
   .map-embed iframe{top:0;height:100%;}
-  .cta,.footer{--faixa:354px;--foto-w:max(100vw,560px);--foto-h:calc(var(--foto-w) * 1.8519);--foto-x:40%;}
-  .cta{padding:52px 0 56px;background-image:url("assets/contato-fundo-celular.jpg");}
+  .cta{
+    padding:52px 0 40px;
+    background-image:
+      linear-gradient(0deg,rgba(236,234,222,0.3) 272px,rgba(236,234,222,0) 352px),
+      url("assets/contato-fundo-celular.jpg");
+    background-position:0 0,40% calc(100% + 2px);background-size:auto,max(100vw,560px) auto;
+  }
   .cta-watermark{font-size:18vw;letter-spacing:.04em;color:rgba(23,39,27,0.035);}
   .cta-eyebrow{font-size:.64rem;letter-spacing:.22em;margin-bottom:14px;}
   .cta-actions{display:flex;width:100%;max-width:340px;min-width:0;margin:0 auto;}
-  .cta-contacts{flex-direction:column;align-items:center;gap:22px;margin-top:28px;}
-  .cta-contact{padding:0;}
-  .cta-contact + .cta-contact{border-left:0;padding-top:22px;border-top:1px solid rgba(201,162,75,0.3);width:120px;}
   .btn-gold,.btn-outline-gold{padding:16px 22px;font-size:.7rem;letter-spacing:.1em;white-space:nowrap;}
-  .footer{
-    padding-bottom:0;
-    background-image:
-      linear-gradient(180deg,rgba(236,234,222,0) 0,rgba(236,234,222,0.3) 80px),
-      url("assets/contato-fundo-celular.jpg");
-  }
-  .footer-bottom{margin-bottom:0;padding:18px 0 20px;}
+  .footer-bottom{padding:18px 0 20px;}
   .footer-bottom p{font-size:.875rem;}
   .footer-bottom .footer-credit{margin-top:6px;font-size:.84rem;}
-  .footer-grid{grid-template-columns:1fr;justify-items:center;text-align:center;gap:26px;}
-  .footer-brand{justify-self:center;}
-  .footer-brand img{height:64px;}
-  .footer-grid .footer-col{justify-content:stretch;padding:20px 0 0;border-left:0;border-top:1px solid rgba(19,32,24,0.18);width:100%;max-width:260px;}
-  .footer-phone{margin:0 auto;}
+  .cta-info{grid-template-columns:1fr;justify-items:center;gap:26px;margin-top:72px;}
+  .cta-info-brand img{height:64px;}
+  .cta-info-col{justify-content:stretch;padding:20px 0 0;border-left:0;border-top:1px solid rgba(19,32,24,0.18);width:100%;max-width:260px;}
 }
 
 @media (max-width:700px){
@@ -770,19 +752,9 @@ html{background:var(--cream);}
   .sim-cta{white-space:nowrap;}
   .sim-cta-extra{display:none;}
   .btn-gold svg,.btn-outline-gold svg,.sim-cta svg{flex:none;}
-  /* contacts: the short gold divider no longer limits the width of the second phone number */
-  .cta-contact + .cta-contact{width:auto;border-top:0;position:relative;}
-  .cta-contact + .cta-contact::before{content:"";position:absolute;top:0;left:50%;width:120px;margin-left:-60px;border-top:1px solid rgba(201,162,75,0.3);}
 }
 @media (max-width:380px){
   .intro-title,.cta-title{letter-spacing:.04em;}
   .intro-title{padding-left:.04em;}
   .btn-gold,.btn-outline-gold{padding:14px 16px;letter-spacing:.06em;}
-  .cta-contact-phone{font-size:1.12rem;}
 }
-
-/* footer: label and content centred on the same axis (the number sits exactly under its label);
-   the trailing letter-spacing of the uppercase label is balanced so its visual centre is true */
-.footer-grid .footer-col{text-align:center;}
-.footer-label{padding-left:.2em;}
-.footer-phone{margin-left:auto;margin-right:auto;}
