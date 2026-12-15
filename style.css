@@ -539,7 +539,7 @@ body.lb-lock{overflow:hidden;}
 }
 
 /* ---------- footer ---------- */
-.footer-bottom{background:var(--green-900);padding:26px 0 28px;text-align:center;}
+.footer-bottom{background:#26382c;padding:26px 0 28px;text-align:center;}
 .footer-bottom p{margin:0;font-size:.95rem;color:rgba(255,255,255,0.88);}
 .footer-bottom .footer-credit{margin-top:8px;font-size:.86rem;color:rgba(255,255,255,0.62);}
 .footer-credit a{color:var(--gold-soft);font-weight:700;}
