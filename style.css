@@ -726,6 +726,11 @@ html{background:var(--cream);}
   }
   html.at-top .nav,html.at-top .nav-inner{pointer-events:none;}
   html.at-top .nav-brand,html.at-top .nav-links{pointer-events:auto;}
+  /* whenever the dark green bar is showing, the clock strip must be the same green. Safari only reads a colour
+     set on the fixed element itself (not on ::before); without it, it painted the strip with the body colour,
+     which follows the section on screen. No transition, so Safari never samples a half-faded colour */
+  .nav.is-scrolled,body.menu-open .nav{background-color:#132018;}
+  html.at-top body.menu-open .nav{pointer-events:auto;}
 }
 
 /* phones: extra photo on top of the cover (the page rests scrolled by this amount, see script.js),
