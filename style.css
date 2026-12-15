@@ -654,9 +654,9 @@ body.lb-lock{overflow:hidden;}
   .map-embed{margin-top:52px;height:320px;border-radius:18px;}
   .map-embed iframe{top:0;height:100%;}
   .cta{
-    padding:52px 0 52px;
+    padding:52px 0 32px;
     background-image:
-      linear-gradient(0deg,rgba(236,234,222,0.3) 284px,rgba(236,234,222,0) 364px),
+      linear-gradient(0deg,rgba(236,234,222,0.3) 264px,rgba(236,234,222,0) 344px),
       url("assets/contato-fundo-celular.jpg");
     background-position:0 0,40% calc(100% + 2px);background-size:auto,max(100vw,560px) auto;
   }
@@ -667,7 +667,7 @@ body.lb-lock{overflow:hidden;}
   .footer-bottom{padding:18px 0 20px;}
   .footer-bottom p{font-size:.875rem;}
   .footer-bottom .footer-credit{margin-top:6px;font-size:.84rem;}
-  .cta-info{grid-template-columns:1fr;justify-items:center;gap:26px;margin-top:30px;}
+  .cta-info{grid-template-columns:1fr;justify-items:center;gap:26px;margin-top:31px;} /* 36px of visible air, same as under the address and under the credit */
   .cta-info-brand img{height:64px;}
   .cta-info-col{justify-content:stretch;padding:20px 0 0;border-left:0;border-top:1px solid rgba(19,32,24,0.18);width:100%;max-width:260px;}
   /* phones: the sales phone comes first, close to the buttons; then the logo between the two lines; address last */
@@ -699,7 +699,7 @@ body.lb-lock{overflow:hidden;}
 }
 .footer-bottom{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));}
 @media (max-width:760px){
-  .footer-bottom{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));}
+  .footer-bottom{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));}
 }
 
 /* phones: while the cover is on screen, the page background (which Safari uses to colour the
