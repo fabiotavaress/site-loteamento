@@ -163,18 +163,6 @@ h1,h2,h3{margin:0;font-weight:inherit;}
 /* ---------- sections ---------- */
 .section{padding:84px 0;background-color:var(--cream);}
 .section-alt{background:var(--cream-alt);}
-/* dark green sections (O Empreendimento, Financiamento): same green as the bar and the footer, with a soft
-   lighter glow at the top; light text, gold labels and hairlines. The simulator stays a white card. */
-.section-dark{
-  --line:rgba(201,162,75,0.28);
-  background:radial-gradient(ellipse 80% 620px at 50% 0,#22392a 0%,rgba(34,57,42,0) 100%) no-repeat var(--green-900);
-}
-.section-dark .intro-title,.section-dark .facts strong{color:#fff;}
-.section-dark .intro-text{color:rgba(255,255,255,0.8);}
-.section-dark .facts span,.section-dark .gallery-title{color:var(--gold);}
-.section-dark .gallery-item{background:var(--green-700);}
-.section-dark .sim-panel{border-color:rgba(201,162,75,0.35);box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);}
-.section-dark .sim-head{background:#1c3024;border-bottom:1px solid rgba(201,162,75,0.35);}
 
 /* intro: title on the left, gold hairline, text on the right */
 .intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;}
