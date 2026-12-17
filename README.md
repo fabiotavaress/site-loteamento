@@ -6,8 +6,8 @@ Loteamento de chácaras em **Pingo-d'Água, Minas Gerais**, às margens da **Lag
 
 - 14 chácaras no total
 - 20.000 m² (2 hectares) por chácara
-- 9 unidades disponíveis: 01, 02, 03, 04, 05, 06, 07, 08 e 14
-- 5 unidades vendidas: 09, 10, 11, 12 e 13
+- 5 unidades disponíveis: 05, 06, 07, 08 e 14
+- 9 unidades vendidas: 01, 02, 03, 04, 09, 10, 11, 12 e 13
 - Valor fixo de R$ 380.000 por chácara
 - Condições de parcelamento a definir
 

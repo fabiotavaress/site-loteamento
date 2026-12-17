@@ -5,7 +5,7 @@
   var svg = document.getElementById("mapaLotes");
   if (!svg) return;
 
-  var VENDIDAS = ["09", "10", "11", "12", "13"];
+  var VENDIDAS = ["01", "02", "03", "04", "09", "10", "11", "12", "13"];
   var WHATSAPP_NUMBER = "5531999018998";
 
   var panel = document.getElementById("lotPanel");
