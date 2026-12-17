@@ -539,7 +539,7 @@ body.lb-lock{overflow:hidden;}
 }
 
 /* ---------- footer ---------- */
-.footer-bottom{background:#26382c;padding:26px 0 28px;text-align:center;}
+.footer-bottom{background:#26382c;padding:13px 0 15px;text-align:center;} /* computer: same height as the header bar (82px) */
 .footer-bottom p{margin:0;font-size:.95rem;color:rgba(255,255,255,0.88);}
 .footer-bottom .footer-credit{margin-top:8px;font-size:.86rem;color:rgba(255,255,255,0.62);}
 .footer-credit a{color:var(--gold-soft);font-weight:700;}
@@ -697,7 +697,7 @@ body.lb-lock{overflow:hidden;}
   .whatsapp-float{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:54px;height:54px;box-shadow:0 3px 10px rgba(0,0,0,0.18);}
   .whatsapp-float svg{width:28px;height:28px;}
 }
-.footer-bottom{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));}
+.footer-bottom{padding-bottom:calc(15px + env(safe-area-inset-bottom,0px));}
 @media (max-width:760px){
   .footer-bottom{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));}
   /* iPhone: Safari already leaves some empty page above its address bar, so the green bar needs almost no
